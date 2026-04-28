@@ -1,0 +1,26 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-size: 12px;
+}
+
+h1 {
+    font-size: 48px;
+    color: aquamarine;
+}
+
+#lista {
+    background-color: black;
+}
+
+#texto {
+    color: blueviolet;
+}
+
+.elemento {
+    color: white;
+}
+
+.primer-elemento {
+    list-style-type: upper-roman;
+}

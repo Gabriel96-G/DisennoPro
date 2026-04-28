@@ -1,0 +1,55 @@
+:root{
+  --bg:#f4f7fb;--card:#fff;--text:#1f2937;--muted:#6b7280;--primary:#2563eb;
+  --primaryH:#1d4ed8;--secondary:#e5e7eb;--danger:#dc2626;--dangerH:#b91c1c;
+  --success:#16a34a;--border:#dbe2ea;--shadow:0 10px 24px rgba(15,23,42,.08);
+  --radius:16px
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select{font:inherit}
+button{cursor:pointer;border:none;border-radius:10px;padding:10px 14px;background:var(--primary);color:#fff}
+button:hover{background:var(--primaryH)}
+.secondary{background:var(--secondary);color:#111827}
+.secondary:hover{background:#d1d5db}
+.danger{background:var(--danger)}
+.danger:hover{background:var(--dangerH)}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:#fff}
+label{display:block;margin-bottom:6px;font-weight:700}
+.top,.footer{padding:20px;background:#0f172a;color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top p,.footer p{margin:6px 0 0;color:#cbd5e1}
+.footer p{text-align:center}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fileLabel{background:var(--secondary);color:#111827;padding:10px 14px;border-radius:10px;cursor:pointer}
+#importFile{display:none}
+.app{display:flex;gap:20px;padding:20px;align-items:flex-start}
+.side{width:330px;display:flex;flex-direction:column;gap:20px}
+.main{flex:1;display:flex;flex-direction:column;gap:20px}
+.card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);border:1px solid #eef2f7}
+.row,.between{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(220px,1fr));gap:14px}
+.full{grid-column:1/-1}
+.msg{margin:0;padding:10px 12px;border-radius:10px}
+.error{background:#fee2e2;color:#991b1b}
+.ok{background:#dcfce7;color:#166534}
+.hidden{display:none!important}
+#userInfo{background:#eff6ff;padding:12px;border-radius:12px;color:#1e3a8a;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.stat,.habit,.mini,.timelineItem,.achievement,.box,.empty{background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:14px}
+.stat h3,.mini strong{margin:0 0 8px;color:var(--muted);font-size:15px}
+.stat p{margin:0;font-size:24px;font-weight:700}
+#habitList,#archivedList,#history,#achievements{display:flex;flex-direction:column;gap:12px}
+.habitTop,.habitActions,.progressRow{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.habitMeta{color:var(--muted);font-size:14px}
+.progressArea,.miniGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.miniGrid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.timelineItem{border-left:4px solid var(--primary);border-radius:0 12px 12px 0}
+.timelineItem p{margin:0}
+.timelineItem small{color:var(--muted)}
+.badge{background:#dbeafe;color:#1d4ed8;border-radius:999px;padding:6px 10px;font-size:13px;font-weight:700}
+.achievement.unlocked{background:#ecfccb;border-color:#bef264}
+.bar{width:100%;height:12px;background:#dbeafe;border-radius:999px;overflow:hidden}
+.fill{height:100%;background:var(--primary)}
+.active{outline:2px solid #93c5fd}
+@media (max-width:1000px){.app{flex-direction:column}.side{width:100%}}
+@media (max-width:700px){.grid{grid-template-columns:1fr}.row{flex-direction:column}}

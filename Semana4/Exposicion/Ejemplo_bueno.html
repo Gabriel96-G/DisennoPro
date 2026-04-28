@@ -1,0 +1,194 @@
+<!-- =========================
+     HTML: Documento + estructura
+     ========================= -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- HTML: metadata -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Balrog</title>
+
+  <!-- =========================
+       CSS: estilos (dentro de <style>)
+       ========================= -->
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin: 0; padding: 16px; }
+
+    .ticker-wrap { margin: 12px 0 18px; }
+    .ticker {
+      border: 1px solid #ccc;
+      padding: 10px;
+      overflow: hidden;
+      white-space: nowrap;
+      background: #111;
+      color: #fff;
+    }
+    .ticker span{
+      display: inline-block;
+      animation: move 7s linear infinite; /* movimiento automático */
+    }
+
+    /* CSS: Pausa (cuando JS agrega la clase 'paused') */
+    .ticker.paused span { animation-play-state: paused; }
+
+    /* CSS: Detener (cuando JS agrega la clase 'stopped') */
+    .ticker.stopped span { animation: none; transform: translateX(0); }
+
+    /* CSS: animación */
+    @keyframes move {
+      from { transform: translateX(100%); }
+      to   { transform: translateX(-100%); }
+    }
+
+    .controls{
+      display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;
+    }
+    button { padding: 8px 10px; cursor: pointer; }
+
+    /* CSS: Reduce motion (si el usuario lo pide, no animar) */
+    @media (prefers-reduced-motion: reduce){
+      .ticker span{ animation: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HTML: contenido visible -->
+  <main>
+    <h1>Balrog</h1>
+
+    <!-- HTML: ticker + controles -->
+    <section class="ticker-wrap" aria-label="Anuncios del sitio">
+
+      <!-- HTML: contenedor que JS controla -->
+      <div class="ticker" id="ticker">
+        <span id="msg">Consejo: Evitá el fuego… si podés.</span>
+      </div>
+
+      <!-- HTML: botones (controles del usuario) -->
+      <div class="controls">
+        <button id="pauseBtn" type="button" aria-pressed="false">Pausar</button>
+        <button id="stopBtn" type="button">Detener</button>
+        <button id="hideBtn" type="button" aria-pressed="false">Ocultar</button>
+      </div>
+    </section>
+
+    <!-- HTML: resto de la página -->
+    <a href="#ejercitos">#ejercitos</a>
+    <a href="https://www.youtube.com/watch?v=htRjt505sPg">Video tutorial</a>
+    <a href="recursos.html">Ir a recursos</a>
+
+    <section>
+      <h2>Introducción</h2>
+      <p>Balrog son criaturas demoníacas ficticias...</p>
+
+      <figure>
+        <img
+          alt="Balrog Daño de Durin. Comunidad del Anillo"
+          src="il_1080xN.5796425053_aiox.webp"
+          width="400"
+          height="500"
+        />
+        <figcaption>Balrog Daño de Durin. Comunidad del Anillo</figcaption>
+      </figure>
+    </section>
+
+    <section id="ejercitos">
+      <h2>Facciones en tabla</h2>
+      <table border="1" cellpadding="6">
+        <thead>
+          <tr><th>Facción</th><th>Descripción</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Balrogs Mayores/Señores</td><td>Capitanes de Melkor...</td></tr>
+          <tr><td>Balrogs Menores</td><td>La mayoría en la Primera Edad...</td></tr>
+          <tr><td>Balrog de Moria</td><td>Durin's Bane...</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- =========================
+       JavaScript: lógica (dentro de <script>)
+       ========================= -->
+  <script>
+    // JS: seleccionar elementos HTML
+    const ticker = document.getElementById("ticker");
+    const msgEl  = document.getElementById("msg");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const stopBtn  = document.getElementById("stopBtn");
+    const hideBtn  = document.getElementById("hideBtn");
+
+    // JS: mensajes que se rotan automáticamente
+    const msgs = [
+      "Consejo: Evitá el fuego… si podés.",
+      "Tip: Mantené distancia del látigo.",
+      "Dato: Moria no perdona errores."
+    ];
+
+    // JS: variables de control
+    let i = 0;
+    let intervalId = null;
+    let stopped = false;
+
+    // JS: detectar preferencia del usuario (reduce motion)
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // JS: iniciar auto-actualización (solo si se puede)
+    function startAutoUpdate(){
+      if (intervalId || stopped || reduceMotion) return;
+      intervalId = setInterval(() => {
+        i = (i + 1) % msgs.length;
+        msgEl.textContent = msgs[i];
+      }, 2000);
+    }
+
+    // JS: detener auto-actualización
+    function stopAutoUpdate(){
+      clearInterval(intervalId);
+      intervalId = null;
+    }
+
+    // JS: botón PAUSAR/REANUDAR
+    pauseBtn.addEventListener("click", () => {
+      const isPaused = ticker.classList.toggle("paused"); // activa CSS paused
+      pauseBtn.textContent = isPaused ? "Reanudar" : "Pausar";
+      pauseBtn.setAttribute("aria-pressed", String(isPaused));
+
+      if (isPaused) stopAutoUpdate();
+      else startAutoUpdate();
+    });
+
+    // JS: botón DETENER (para siempre)
+    stopBtn.addEventListener("click", () => {
+      stopped = true;
+      ticker.classList.add("stopped");   // activa CSS stopped
+      ticker.classList.remove("paused");
+      pauseBtn.textContent = "Pausar";
+      pauseBtn.setAttribute("aria-pressed", "false");
+      stopAutoUpdate();
+      msgEl.textContent = msgs[0]; // queda fijo
+    });
+
+    // JS: botón OCULTAR/MOSTRAR
+    hideBtn.addEventListener("click", () => {
+      const hiddenNow = ticker.hasAttribute("hidden");
+      if (hiddenNow){
+        ticker.removeAttribute("hidden");
+        hideBtn.textContent = "Ocultar";
+        hideBtn.setAttribute("aria-pressed", "false");
+        startAutoUpdate();
+      } else {
+        ticker.setAttribute("hidden", "");
+        hideBtn.textContent = "Mostrar";
+        hideBtn.setAttribute("aria-pressed", "true");
+        stopAutoUpdate();
+      }
+    });
+
+    // JS: arranque automático (solo si NO reduce motion)
+    startAutoUpdate();
+  </script>
+</body>
+</html>

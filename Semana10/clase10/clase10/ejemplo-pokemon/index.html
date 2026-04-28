@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="index.js"></script>
+    <link rel="stylesheet" href="./index.css" />
+  </head>
+  <body>
+    <header class="encabezado">
+      <div class="seleccion-pokemon">
+        <label for="pokemon-jugador-1">Pokemon Jugador 1</label>
+        <select id="pokemon-jugador-1"></select>
+      </div>
+
+      <div class="seleccion-pokemon">
+        <label for="pokemon-jugador-2">Pokemon Jugador2</label>
+        <select id="pokemon-jugador-2"></select>
+      </div>
+    </header>
+    <main>
+      <section id="duelo">
+        <!-- Pokemon de arriba a la derecha -->
+        <div class="pokemon-jugador-2">
+          <img id="imagen-pokemon-jugador-2" />
+        </div>
+
+        <!-- Pokemon de abajo a la izquierda -->
+        <div class="pokemon-jugador-1">
+          <img id="imagen-pokemon-jugador-1" />
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

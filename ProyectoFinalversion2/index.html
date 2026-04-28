@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Habit Tracker Pro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Habit Tracker Pro</h1>
+      <p>Seguimiento de hábitos con estadísticas y gamificación</p>
+    </div>
+    <div class="actions">
+      <button id="exportBtn">Exportar JSON</button>
+      <label class="fileLabel" for="importFile">Importar JSON</label>
+      <input id="importFile" type="file" accept=".json,application/json">
+    </div>
+  </header>
+
+  <main class="app">
+    <aside class="side">
+      <section class="card">
+        <h2>Usuarios</h2>
+        <form id="userForm">
+          <label for="username">Crear usuario</label>
+          <div class="row">
+            <input id="username" type="text" maxlength="20" placeholder="Ej. alejandro">
+            <button>Crear</button>
+          </div>
+          <p id="userMsg" class="msg error hidden"></p>
+        </form>
+
+        <label for="userSelect">Usuario activo</label>
+        <select id="userSelect"></select>
+        <div id="userInfo"></div>
+      </section>
+
+      <section class="card">
+        <h2>Gamificación</h2>
+        <div id="gameBox"></div>
+      </section>
+
+      <section class="card">
+        <h2>Logros</h2>
+        <div id="achievements"></div>
+      </section>
+
+      <section class="card">
+        <h2>Historial</h2>
+        <div id="history"></div>
+      </section>
+    </aside>
+
+    <section class="main">
+      <section class="card">
+        <div class="between">
+          <h2>Gestión de hábitos</h2>
+          <button id="clearHabit" class="secondary" type="button">Limpiar</button>
+        </div>
+
+        <form id="habitForm" class="grid">
+          <input id="habitId" type="hidden">
+
+          <div>
+            <label for="habitName">Nombre</label>
+            <input id="habitName" type="text" maxlength="50" placeholder="Ej. Tomar agua">
+          </div>
+
+          <div>
+            <label for="habitCategory">Categoría</label>
+            <input id="habitCategory" type="text" maxlength="30" placeholder="Salud, Estudio...">
+          </div>
+
+          <div>
+            <label for="habitType">Tipo</label>
+            <select id="habitType">
+              <option value="completar">Completar</option>
+              <option value="cantidad">Cantidad</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="habitFrequency">Frecuencia</label>
+            <select id="habitFrequency">
+              <option value="diaria">Diaria</option>
+              <option value="semanal">Semanal</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="habitTarget">Meta</label>
+            <input id="habitTarget" type="number" min="1" step="1" placeholder="Ej. 8">
+          </div>
+
+          <div class="full">
+            <button id="saveHabit">Guardar hábito</button>
+          </div>
+
+          <div class="full">
+            <p id="habitError" class="msg error hidden"></p>
+            <p id="habitOk" class="msg ok hidden"></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="between">
+          <h2>Resumen y estadísticas</h2>
+          <div class="actions">
+            <button id="dayBtn" type="button" class="secondary active">Día</button>
+            <button id="weekBtn" type="button" class="secondary">Semana</button>
+          </div>
+        </div>
+        <div id="stats" class="stats"></div>
+      </section>
+
+      <section class="card">
+        <div class="between">
+          <h2>Hábitos activos</h2>
+          <span id="activeCount" class="badge">0</span>
+        </div>
+        <div id="empty" class="empty hidden">
+          <h3>No hay hábitos todavía</h3>
+          <p>Crea tu primer hábito para comenzar.</p>
+        </div>
+        <div id="habitList"></div>
+      </section>
+
+      <section class="card">
+        <div class="between">
+          <h2>Hábitos archivados</h2>
+          <span id="archivedCount" class="badge">0</span>
+        </div>
+        <div id="archivedList"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Proyecto final — SOFT-06 Diseño y Programación Web</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

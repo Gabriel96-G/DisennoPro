@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="./index.js"></script>
+    <link rel="stylesheet" href="./index.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Todoist</h1>
+    </header>
+    <main>
+      <section>
+        <!-- Si algo sale mal, mostramos esto -->
+        <div class="onda-ta-bebe">
+          <p>Ups, me caí, perdón. Inténtelo de nuevo más tarde.</p>
+        </div>
+
+        <!-- Si todo sale bien, mostramos esto -->
+        <div id="contenedor-tareas" class="onda-ta-bebe">
+          <h2>Tus tareas de hoy</h2>
+          <ul id="lista-tareas" class="lista-tareas"></ul>
+        </div>
+
+        <!-- Estado de carga -->
+        <div id="contenedor-carga">
+          <p>Cargando...</p>
+        </div>
+      </section>
+    </main>
+    <footer></footer>
+  </body>
+</html>

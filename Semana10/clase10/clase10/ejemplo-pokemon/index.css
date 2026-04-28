@@ -1,0 +1,22 @@
+.seleccion-pokemon {
+  display: flex;
+  align-items: center;
+}
+
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pokemon-jugador-1 {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.pokemon-jugador-2 {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}

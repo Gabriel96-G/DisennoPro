@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="./index.js"></script>
+  </head>
+  <body>
+    <!-- Se maneja Submit aquí -->
+    <!-- onsubmit="manejarSubmit" -->
+    <form id="formulario-contacto">
+      <h2>Contáctenos</h2>
+
+      <div>
+        <label>Nombre Completo</label>
+        <input id="nombre" name="nombre" type="text" required />
+      </div>
+
+      <div>
+        <label>Correo electrónico</label>
+        <input type="email" id="correo" name="correo" required />
+      </div>
+
+      <div>
+        <label>Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="5"></textarea>
+      </div>
+
+      <!-- Se dispara el submit -->
+      <button id="boton" type="submit">Enviar formulario</button>
+    </form>
+  </body>
+</html>

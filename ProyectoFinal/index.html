@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habit Tracker Pro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Habit Tracker Pro</h1>
+      <p class="subtitle">Seguimiento de hábitos con estadísticas, rachas y gamificación</p>
+    </div>
+    <div class="header-actions">
+      <button id="export-btn" type="button">Exportar JSON</button>
+      <label class="import-label" for="import-file">Importar JSON</label>
+      <input id="import-file" type="file" accept=".json,application/json" />
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="card">
+        <h2>Usuarios</h2>
+
+        <form id="user-form" class="stack-sm">
+          <label for="username-input">Crear usuario</label>
+          <div class="row">
+            <input
+              id="username-input"
+              type="text"
+              placeholder="Ej. alejandro"
+              maxlength="20"
+            />
+            <button type="submit">Crear</button>
+          </div>
+          <p id="user-error" class="message error hidden"></p>
+        </form>
+
+        <div class="stack-sm">
+          <label for="user-select">Usuario activo</label>
+          <select id="user-select"></select>
+        </div>
+
+        <div id="user-summary" class="user-summary"></div>
+      </section>
+
+      <section class="card">
+        <h2>Gamificación</h2>
+        <div id="gamification-panel" class="stack-sm"></div>
+      </section>
+
+      <section class="card">
+        <h2>Logros</h2>
+        <div id="achievements-panel" class="stack-sm"></div>
+      </section>
+
+      <section class="card">
+        <h2>Historial reciente</h2>
+        <div id="history-panel" class="timeline"></div>
+      </section>
+    </aside>
+
+    <section class="main-content">
+      <section class="card">
+        <div class="section-header">
+          <h2>Gestión de hábitos</h2>
+          <button id="reset-form-btn" type="button" class="secondary">Limpiar formulario</button>
+        </div>
+
+        <form id="habit-form" class="habit-form">
+          <input id="habit-id" type="hidden" />
+
+          <div>
+            <label for="habit-name">Nombre</label>
+            <input id="habit-name" type="text" placeholder="Ej. Tomar agua" maxlength="50" />
+          </div>
+
+          <div>
+            <label for="habit-category">Categoría</label>
+            <input id="habit-category" type="text" placeholder="Salud, Estudio, Trabajo..." maxlength="30" />
+          </div>
+
+          <div>
+            <label for="habit-type">Tipo</label>
+            <select id="habit-type">
+              <option value="completar">Completar (Sí/No)</option>
+              <option value="cantidad">Cantidad</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="habit-frequency">Frecuencia</label>
+            <select id="habit-frequency">
+              <option value="diaria">Diaria</option>
+              <option value="semanal">Semanal</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="habit-target">Meta</label>
+            <input id="habit-target" type="number" min="1" step="1" placeholder="Ej. 8" />
+          </div>
+
+          <div class="full-width form-actions">
+            <button id="save-habit-btn" type="submit">Guardar hábito</button>
+          </div>
+
+          <div class="full-width">
+            <p id="habit-error" class="message error hidden"></p>
+            <p id="habit-success" class="message success hidden"></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <h2>Resumen y estadísticas</h2>
+
+          <div class="stats-controls">
+            <button id="day-view-btn" type="button" class="secondary active">Vista del día</button>
+            <button id="week-view-btn" type="button" class="secondary">Vista de la semana</button>
+          </div>
+        </div>
+
+        <div id="general-stats" class="stats-grid"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <h2>Hábitos activos</h2>
+          <span id="active-count" class="badge"></span>
+        </div>
+
+        <div id="empty-state" class="empty-state hidden">
+          <h3>No hay hábitos todavía</h3>
+          <p>Crea tu primer hábito para comenzar a registrar progreso.</p>
+        </div>
+
+        <div id="habit-list" class="habit-list"></div>
+      </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Proyecto final — SOFT-06 Diseño y Programación Web</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

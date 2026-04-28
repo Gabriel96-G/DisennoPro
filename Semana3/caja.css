@@ -1,0 +1,21 @@
+/* Esto es un comentario */
+body > div {
+    background-color: cornflowerblue;
+
+    /* Arriba, derecha, abajo, izquierda, pa dentro */
+    padding: 20px 5px 10px 50px;
+
+    /* Vertical  Horizontal */
+    margin: 40px 10px;
+    border: 1px solid black;
+}
+
+.caja-1 {
+    display: inline;
+}
+
+/*
+.caja-2 {
+    display: inline;
+}
+*/

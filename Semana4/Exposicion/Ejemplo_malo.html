@@ -1,0 +1,114 @@
+<!-- =========================
+     HTML: Documento + estructura
+     ========================= -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- HTML: metadata -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Balrog</title>
+
+  <!-- =========================
+       CSS: estilos (dentro de <style>)
+       ========================= -->
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin: 0; padding: 16px; }
+
+    .ticker {
+      border: 1px solid #ccc;
+      padding: 10px;
+      overflow: hidden;
+      white-space: nowrap;
+      margin: 12px 0 18px;
+      background: #111;
+      color: #fff;
+    }
+
+    .ticker span{
+      display: inline-block;
+      animation: move 7s linear infinite; /* CSS: movimiento infinito */
+    }
+
+    /* CSS: animación */
+    @keyframes move {
+      from { transform: translateX(100%); }
+      to   { transform: translateX(-100%); }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HTML: estructura -->
+  <header></header>
+
+  <main>
+    <h1>Balrog</h1>
+
+    <!-- HTML: ticker (ejemplo ANTES, sin controles) -->
+    <div class="ticker">
+      <span id="msg">Consejo: Evitá el fuego… si podés.</span>
+    </div>
+
+    <!-- HTML: enlaces -->
+    <a href="#ejercitos">#ejercitos</a>
+    <a href="https://www.youtube.com/watch?v=GwmJ76VjXaE">Video tutorial</a>
+    <a href="recursos.html">Ir a recursos</a>
+
+    <!-- HTML: contenido -->
+    <section>
+      <h2>Introducción</h2>
+      <p>Balrog son criaturas demoníacas ficticias...</p>
+
+      <figure>
+        <img
+          alt="Balrog Daño de Durin. Comunidad del Anillo"
+          src="il_1080xN.5796425053_aiox.webp"
+          width="400"
+          height="500"
+        />
+        <figcaption>Balrog Daño de Durin. Comunidad del Anillo</figcaption>
+      </figure>
+
+      <ul>
+        <li>Maiar</li><li>Sombra</li><li>Melkor</li><li>Moria</li><li>Poder Destructivo</li><li>Caos</li>
+      </ul>
+    </section>
+
+    <section id="ejercitos">
+      <h2>Facciones en tabla</h2>
+      <table border="1" cellpadding="6">
+        <thead><tr><th>Facción</th><th>Descripción</th></tr></thead>
+        <tbody>
+          <tr><td>Balrogs Mayores/Señores</td><td>Capitanes de Melkor...</td></tr>
+          <tr><td>Balrogs Menores</td><td>La mayoría en la Primera Edad...</td></tr>
+          <tr><td>Balrog de Moria</td><td>Durin's Bane...</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>Autor: Alejandro Medrano</footer>
+
+  <!-- =========================
+       JavaScript: lógica (dentro de <script>)
+       ========================= -->
+  <script>
+    // JS: lista de mensajes que se van rotando
+    const msgs = [
+      "Consejo: Evitá el fuego… si podés.",
+      "Tip: Mantené distancia del látigo.",
+      "Dato: Moria no perdona errores."
+    ];
+
+    // JS: índice del mensaje actual
+    let i = 0;
+
+    // JS: actualiza el texto automáticamente cada 2 segundos (sin control del usuario)
+    setInterval(() => {
+      i = (i + 1) % msgs.length;
+      document.getElementById("msg").textContent = msgs[i];
+    }, 2000);
+  </script>
+</body>
+</html>
